@@ -79,7 +79,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'claudia-mihai',
     name: 'Dr. Claudia Mihai',
-    role: 'Scientific Researcher',
+    role: 'Scientific Researcher III',
     status: 'current',
     affiliation: 'NIMP (INCDFM) · Lab 60',
     focus: '2D TMD & graphene lateral memristors, combinatorial Si–Ge–Te libraries, fs-laser patterning of As–S thin films & cellular automata modeling.',
