@@ -1,4 +1,4 @@
-# VeleaTeam — Chalcogenide & 2D Materials Research Group
+# VeleaTeam — Chalcogenide & 2D Materials Research Team
 
 Official research portfolio of **VeleaTeam** (led by Dr. Alin Velea) within the *Laboratory of Optical Processes in Nanostructured Materials (Lab 60)* at the **National Institute of Materials Physics (NIMP / INCDFM)**, Bucharest-Măgurele, Romania.
 

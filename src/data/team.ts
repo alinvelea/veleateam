@@ -27,7 +27,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'alin-velea',
     name: 'Dr. Alin Velea',
-    role: 'Research Group Leader · Scientific Researcher I',
+    role: 'Research Team Leader · Scientific Researcher I',
     status: 'current',
     affiliation: 'NIMP (INCDFM) · Lab 60',
     focus: '2D TMDs & microreactor-CVD, phase-change & OTS memories, IR chalcogenide glass-ceramics, ML-guided materials design.',
@@ -112,7 +112,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'angel-theodor-buruiana',
     name: 'Dr. Angel-Theodor Buruiana',
-    role: 'Former Group Member (PhD Researcher)',
+    role: 'Former Team Member (PhD Researcher)',
     status: 'former',
     affiliation: 'NIMP (INCDFM) & Univ. of Bucharest (Alumni)',
     focus: '2D Group IV monochalcogenides (SnSe), FLG/MoS₂ heterostructures, Cr–Se cryogenic temperature sensors, Sn nanoparticles & heritage diagnostics.',
@@ -127,7 +127,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'mohamed-yassine-zaki',
     name: 'Dr. Mohamed Yassine Zaki',
-    role: 'Former Group Member (PhD / Postdoc)',
+    role: 'Former Team Member (PhD / Postdoc)',
     status: 'former',
     affiliation: 'NIMP Alumni · Mohammed VI Polytechnic Univ. (UM6P)',
     focus: 'Kesterite CZTS, CZTSe & CZTSSe thin-film photovoltaics, CTS/CTSe precursor engineering, and secondary phase control via sequential annealing.',
@@ -142,7 +142,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'diana-stefania-catana',
     name: 'Diana-Stefania Catana',
-    role: 'Former Group Student',
+    role: 'Former Team Student',
     status: 'former',
     affiliation: 'Faculty of Physics, Univ. of Bucharest & NIMP (Alumni)',
     focus: 'Synthesis and structural/optical characterization of secondary crystalline phases in Cu₂SnS₃ and Cu₂ZnSnSe₄ thin-film solar absorbers.',

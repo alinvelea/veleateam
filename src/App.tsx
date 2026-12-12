@@ -221,7 +221,7 @@ export default function App() {
 
             <p className="hero-lead">
               <strong>VeleaTeam</strong> is a condensed-matter and materials physics research
-              group led by <strong>Dr. Alin Velea</strong> within the{' '}
+              team led by <strong>Dr. Alin Velea</strong> within the{' '}
               <em>Laboratory of Optical Processes in Nanostructured Materials (Lab 60)</em>.
               Our work spans wafer-scale 2D TMDs &amp; van der Waals heterostructures,
               phase-change &amp; memristive memories, earth-abundant kesterite photovoltaics,
@@ -235,14 +235,14 @@ export default function App() {
               </a>
               <a href="#people" className="btn-secondary-hero">
                 <Users size={17} />
-                Meet the Group &amp; Alumni
+                Meet the Team &amp; Alumni
               </a>
             </div>
 
             <div className="hero-metrics">
               <div className="metric-item">
                 <span className="metric-value">{PAPERS.length}</span>
-                <span className="metric-label">Group-Led Publications</span>
+                <span className="metric-label">Team-Led Publications</span>
               </div>
               <div className="metric-item">
                 <span className="metric-value">{RESEARCH_TOPICS.length}</span>
@@ -269,7 +269,7 @@ export default function App() {
               <div className="section-eyebrow">Research Pillars</div>
               <h2 className="section-title">Six Interconnected Research Directions</h2>
               <p className="section-desc">
-                Select any research theme below to jump directly to the group&apos;s
+                Select any research theme below to jump directly to the team&apos;s
                 first-authored articles, experimental visuals, and key findings in that area.
               </p>
             </div>
@@ -323,7 +323,7 @@ export default function App() {
               <h2 className="section-title">Published Research by Topic</h2>
               <p className="section-desc">
                 Every article below is first-authored (or co-first-authored) by current members,
-                alumni, or group students—complete with what we did, main scientific findings,
+                alumni, or team students—complete with what we did, main scientific findings,
                 an original figure from the paper, and a direct publication link.
               </p>
             </div>
@@ -358,10 +358,10 @@ export default function App() {
                 className="filter-select"
                 value={selectedAuthor}
                 onChange={(e) => setSelectedAuthor(e.target.value)}
-                aria-label="Filter by group member"
+                aria-label="Filter by team member"
               >
-                <option value="all">All Group Authors ({PAPERS.length})</option>
-                <optgroup label="Current Group Members">
+                <option value="all">All Team Authors ({PAPERS.length})</option>
+                <optgroup label="Current Team Members">
                   {currentMembers.map((m) => (
                     <option key={m.id} value={m.id}>
                       {m.name} ({memberPaperCounts[m.id]})
@@ -519,7 +519,7 @@ export default function App() {
               <div className="section-eyebrow">Research Team</div>
               <h2 className="section-title">People &amp; Alumni</h2>
               <p className="section-desc">
-                Our research group operates within the{' '}
+                Our research team operates within the{' '}
                 <a
                   href={GROUP_INSTITUTIONAL_LINKS.lab60}
                   target="_blank"
@@ -534,7 +534,7 @@ export default function App() {
             </div>
           </div>
 
-          <h3 className="people-subgroup-title">Current Group Members (5)</h3>
+          <h3 className="people-subgroup-title">Current Team Members (5)</h3>
           <div className="people-grid">
             {currentMembers.map((member) => (
               <div key={member.id} className="person-card">
@@ -628,7 +628,7 @@ export default function App() {
           </div>
 
           <h3 className="people-subgroup-title">
-            Former Group Members &amp; Students (Alumni · 4)
+            Former Team Members &amp; Students (Alumni · 4)
           </h3>
           <div className="people-grid alumni">
             {formerMembers.map((member) => (
@@ -744,7 +744,7 @@ export default function App() {
                     VeleaTeam — Chalcogenide &amp; 2D Materials
                   </div>
                   <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
-                    Research Group led by Dr. Alin Velea · NIMP Lab 60
+                    Research Team led by Dr. Alin Velea · NIMP Lab 60
                   </div>
                 </div>
               </div>
@@ -819,10 +819,10 @@ export default function App() {
           <div className="footer-bottom">
             <span>
               © {new Date().getFullYear()} VeleaTeam — Chalcogenide &amp; 2D Materials Research
-              Group (NIMP Lab 60).
+              Team (NIMP Lab 60).
             </span>
             <span>
-              Figures reproduced from the group&apos;s published peer-reviewed articles.
+              Figures reproduced from the team&apos;s published peer-reviewed articles.
             </span>
           </div>
         </div>
