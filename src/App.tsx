@@ -12,12 +12,15 @@ import {
   BookOpen,
   Users,
   Sparkles,
+  Handshake,
 } from 'lucide-react';
 import { BrandMark } from './components/BrandMark';
 import { PaperCard } from './components/PaperCard';
-import { LightboxModal } from './components/LightboxModal';
+import { LightboxModal, type LightboxItem } from './components/LightboxModal';
+import { ContributionsPage } from './components/ContributionsPage';
 import { RESEARCH_TOPICS, type TopicId } from './data/topics';
-import { PAPERS, type Paper, type ArticleType } from './data/papers';
+import { PAPERS, type ArticleType } from './data/papers';
+import { CONTRIBUTIONS } from './data/contributions';
 import { TEAM_MEMBERS, GROUP_INSTITUTIONAL_LINKS } from './data/team';
 
 const TIMELINE_ERAS = [
@@ -43,18 +46,53 @@ const TIMELINE_ERAS = [
   },
 ];
 
+function readPageFromHash(): 'home' | 'contributions' {
+  return window.location.hash.startsWith('#/contributions') ? 'contributions' : 'home';
+}
+
 export default function App() {
+  const [page, setPage] = useState<'home' | 'contributions'>(readPageFromHash);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [selectedTopic, setSelectedTopic] = useState<TopicId | 'all'>('all');
   const [selectedAuthor, setSelectedAuthor] = useState<string>('all');
   const [selectedType, setSelectedType] = useState<ArticleType | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'grouped' | 'chronological'>('grouped');
-  const [zoomPaper, setZoomPaper] = useState<Paper | null>(null);
+  const [zoomItem, setZoomItem] = useState<LightboxItem | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    const onHashChange = () => setPage(readPageFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const navigateTo = (target: 'home' | 'contributions', sectionId?: string) => {
+    if (target === 'contributions') {
+      window.location.hash = '#/contributions';
+      setPage('contributions');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      if (page !== 'home') {
+        window.location.hash = sectionId ? `#${sectionId}` : '#/';
+        setPage('home');
+        setTimeout(() => {
+          if (sectionId) {
+            document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }, 40);
+      } else if (sectionId) {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  };
 
   const topicMap = useMemo(
     () => Object.fromEntries(RESEARCH_TOPICS.map((t) => [t.id, t])),
@@ -145,7 +183,14 @@ export default function App() {
       {/* ==================== STICKY NAVBAR ==================== */}
       <header className="navbar">
         <div className="container nav-inner">
-          <a href="#top" className="brand-link">
+          <a
+            href="#/"
+            className="brand-link"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('home');
+            }}
+          >
             <BrandMark size={38} />
             <div className="brand-text">
               <span className="brand-title">
@@ -158,21 +203,50 @@ export default function App() {
           </a>
 
           <nav className="nav-links" aria-label="Main navigation">
-            <a href="#topics" className="nav-link">
-              Research Topics
-            </a>
-            <a href="#publications" className="nav-link">
-              Publications ({PAPERS.length})
-            </a>
-            <a href="#people" className="nav-link">
+            <button
+              type="button"
+              className={`nav-link-btn ${page === 'home' ? 'active' : ''}`}
+              onClick={() => navigateTo('home', 'publications')}
+            >
+              Team Research
+              <span className="nav-badge-count">{PAPERS.length}</span>
+            </button>
+            <button
+              type="button"
+              className={`nav-link-btn ${page === 'contributions' ? 'active' : ''}`}
+              onClick={() => navigateTo('contributions')}
+            >
+              Contributions
+              <span className="nav-badge-count">{CONTRIBUTIONS.length}</span>
+            </button>
+            <button
+              type="button"
+              className="nav-link-btn"
+              onClick={() => navigateTo('home', 'topics')}
+            >
+              Topics
+            </button>
+            <button
+              type="button"
+              className="nav-link-btn"
+              onClick={() => navigateTo('home', 'people')}
+            >
               People
-            </a>
-            <a href="#trajectory" className="nav-link">
-              Trajectory
-            </a>
+            </button>
           </nav>
 
           <div className="nav-actions">
+            <button
+              type="button"
+              className="mobile-page-btn"
+              onClick={() =>
+                navigateTo(page === 'home' ? 'contributions' : 'home')
+              }
+            >
+              {page === 'home'
+                ? `Contributions (${CONTRIBUTIONS.length})`
+                : `Team Research (${PAPERS.length})`}
+            </button>
             <a
               href={GROUP_INSTITUTIONAL_LINKS.lab60}
               target="_blank"
@@ -193,6 +267,15 @@ export default function App() {
           </div>
         </div>
       </header>
+
+      {page === 'contributions' ? (
+        <ContributionsPage
+          teamLedCount={PAPERS.length}
+          onBackHome={() => navigateTo('home')}
+          onZoom={setZoomItem}
+        />
+      ) : (
+        <>
 
       {/* ==================== HERO ==================== */}
       <section id="top" className="hero">
@@ -233,6 +316,14 @@ export default function App() {
                 <BookOpen size={17} />
                 Explore {PAPERS.length} First-Author Papers
               </a>
+              <button
+                type="button"
+                className="btn-secondary-hero"
+                onClick={() => navigateTo('contributions')}
+              >
+                <Handshake size={17} />
+                Collaborative Contributions ({CONTRIBUTIONS.length})
+              </button>
               <a href="#people" className="btn-secondary-hero">
                 <Users size={17} />
                 Meet the Team &amp; Alumni
@@ -489,7 +580,7 @@ export default function App() {
                         key={paper.id}
                         paper={paper}
                         topic={topic}
-                        onZoom={setZoomPaper}
+                        onZoom={setZoomItem}
                       />
                     ))}
                   </div>
@@ -503,11 +594,32 @@ export default function App() {
                   key={paper.id}
                   paper={paper}
                   topic={topicMap[paper.topic]}
-                  onZoom={setZoomPaper}
+                  onZoom={setZoomItem}
                 />
               ))}
             </div>
           )}
+
+          {/* Callout banner to Dedicated Collaborative Contributions Page */}
+          <div className="contrib-callout">
+            <div>
+              <h3>Looking for Our Collaborative &amp; Co-Authored Papers?</h3>
+              <p>
+                Explore <strong>{CONTRIBUTIONS.length} additional publications</strong> where
+                VeleaTeam contributed chalcogenide thin-film synthesis, laser patterning,
+                structural diagnostics, and modeling alongside national &amp; international
+                partners — organized by team expertise.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={() => navigateTo('contributions')}
+            >
+              View {CONTRIBUTIONS.length} Collaborative Contributions{' '}
+              <ArrowRight size={16} />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -724,6 +836,8 @@ export default function App() {
           </div>
         </div>
       </section>
+        </>
+      )}
 
       {/* ==================== FOOTER ==================== */}
       <footer className="footer">
@@ -804,13 +918,37 @@ export default function App() {
                   <a href="mailto:alin.velea@infim.ro">alin.velea@infim.ro</a>
                 </li>
                 <li>
-                  <a href="#topics">Research Pillars</a>
+                  <a
+                    href="#publications"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('home', 'publications');
+                    }}
+                  >
+                    Team-Led Research ({PAPERS.length})
+                  </a>
                 </li>
                 <li>
-                  <a href="#publications">All {PAPERS.length} Publications</a>
+                  <a
+                    href="#/contributions"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('contributions');
+                    }}
+                  >
+                    Collaborative Contributions ({CONTRIBUTIONS.length})
+                  </a>
                 </li>
                 <li>
-                  <a href="#people">Current Team &amp; Alumni</a>
+                  <a
+                    href="#people"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('home', 'people');
+                    }}
+                  >
+                    Current Team &amp; Alumni
+                  </a>
                 </li>
               </ul>
             </div>
@@ -828,7 +966,7 @@ export default function App() {
         </div>
       </footer>
 
-      <LightboxModal paper={zoomPaper} onClose={() => setZoomPaper(null)} />
+      <LightboxModal item={zoomItem} onClose={() => setZoomItem(null)} />
     </div>
   );
 }
