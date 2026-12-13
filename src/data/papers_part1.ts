@@ -12,6 +12,7 @@ export interface Paper {
   leadAuthorIds: string[];
   coAuthorHighlightIds?: string[];
   coFirstNote?: string;
+  correspondingNote?: string;
   journal: string;
   citation: string;
   articleType: ArticleType;
@@ -488,6 +489,32 @@ export const PAPERS_PART_1: Paper[] = [
     tags: ['GeTe/SnSe', 'Synchrotron XRF', 'EXAFS', 'Multilevel PCM'],
   },
   {
+    id: 'paper-074',
+    idx: 74,
+    topic: 'pcm-memristors',
+    year: 2018,
+    title: 'Structural and optical properties of optimized amorphous GeTe films for memory applications',
+    authors: 'A. C. Galca, F. Sava, I.-D. Simandan, C. Bucur, V. Dumitru, C. Porosnicu, C. Mihai, A. Velea*',
+    leadAuthorIds: ['alin-velea'],
+    coAuthorHighlightIds: ['florinel-sava', 'iosif-daniel-simandan', 'claudia-mihai'],
+    correspondingNote: 'Corresponding: A. Velea',
+    journal: 'Journal of Non-Crystalline Solids',
+    citation: 'J. Non-Cryst. Solids 499, 1–7 (2018)',
+    articleType: 'Research Article',
+    doi: '10.1016/j.jnoncrysol.2018.07.007',
+    url: 'https://doi.org/10.1016/j.jnoncrysol.2018.07.007',
+    image: './figures/paper_074.webp',
+    figureCaption: 'GIXRD (a) and XRR (b) curves comparing amorphous GeTe films grown by PLD at 25 °C vs. magnetron co-sputtering at 25–180 °C.',
+    whatWeDid:
+      'We optimized amorphous GeTe phase-change memory thin films prepared by pulsed laser deposition and magnetron co-sputtering across substrate temperatures from 25 to 180 °C, analyzing density, structure, and optical constants via XRR, GIXRD, and spectroscopic ellipsometry.',
+    mainFindings: [
+      'Demonstrated that magnetron co-sputtered amorphous GeTe films are significantly more compact than PLD films.',
+      'Showed film mass density increases systematically with substrate temperature from 5.38 g/cm³ at room temperature up to 6.05 g/cm³ at 180 °C.',
+      'Correlated enhanced amorphous compactness with tailored optical bandgap and dielectric properties for low-drift PCM cells.'
+    ],
+    tags: ['Amorphous GeTe', 'XRR Density', 'Ellipsometry', 'PCM'],
+  },
+  {
     id: 'paper-075',
     idx: 75,
     topic: 'pcm-memristors',
@@ -581,6 +608,31 @@ export const PAPERS_PART_1: Paper[] = [
       'Correlated resonant bonding formation upon crystallization with sharp dielectric function shifts.'
     ],
     tags: ['GeTe', 'GaSb', 'In-Situ Ellipsometry', 'Optical Contrast', 'Resonant Bonding'],
+  },
+  {
+    id: 'paper-060',
+    idx: 60,
+    topic: 'pcm-memristors',
+    year: 2014,
+    title: 'Chalcogenide systems at the border of the glass-formation domain: A key for understanding the memory-switching phenomena',
+    authors: 'M. Popescu, A. Velea*, F. Sava*, A. Lőrinczi',
+    leadAuthorIds: ['alin-velea', 'florinel-sava'],
+    correspondingNote: 'Corresponding: A. Velea, F. Sava',
+    journal: 'Physica Status Solidi B',
+    citation: 'Phys. Status Solidi B 251(3), 501–506 (2014)',
+    articleType: 'Research Article',
+    doi: '10.1002/pssb.201350104',
+    url: 'https://doi.org/10.1002/pssb.201350104',
+    image: './figures/paper_060.webp',
+    figureCaption: 'Ternary Te–As–I phase diagram highlighting optimal memory-switching chalcogenide compositions right at the glass-formation boundary.',
+    whatWeDid:
+      'We systematically mapped multicomponent chalcogenide memory alloys across ternary and quaternary phase diagrams to explain why optimal phase-change and memory-switching compositions cluster at the glass-formation domain border.',
+    mainFindings: [
+      'Demonstrated that compositions straddling the glass-formation boundary combine ease of amorphization with rapid, low-energy crystallization.',
+      'Connected glass-forming border alloys directly to intermediate-phase rigidity and reversible coordination transitions.',
+      'Provided a compositional map for selecting next-generation binary and ternary memory chalcogenides.'
+    ],
+    tags: ['Glass-Formation Domain', 'Memory Switching', 'Ternary Diagrams'],
   },
   {
     id: 'paper-059',

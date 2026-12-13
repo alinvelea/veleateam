@@ -87,15 +87,15 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
   },
   {
     id: 'sensors-archaeometry',
-    shortTitle: 'Sensors, Bio & Archaeometry',
-    title: 'Sensors, Photoelectrochemistry, Bio-Nanomaterials & Archaeometry',
-    expertiseProvided: 'Multi-analytical spectroscopy (Raman/XRD/SEM), LB sensor multilayers & topological analysis',
+    shortTitle: 'Sensors, Photoelectrochem. & Bio',
+    title: 'Sensors, Photoelectrochemistry & Bio-Nanomaterials',
+    expertiseProvided: 'Langmuir–Blodgett organic–inorganic sensor multilayers, surface diagnostics & QSAR modeling',
     description:
-      'Cross-disciplinary contributions spanning Chalcolithic pottery archaeometry, laser-enhanced WO₃/TiO₂ photoelectrodes, porphyrin/CNT NO₂ and UV sensors, biogenic nanoparticles, and QSAR drug modeling.',
+      'Cross-disciplinary contributions spanning laser-enhanced WO₃/TiO₂ photoelectrodes, porphyrin/CNT NO₂ and UV sensors, alternating stearate superlattices, biogenic nanoparticles, and QSAR drug modeling.',
     accent: '#7c3aed',
     accentSoft: 'rgba(124, 58, 237, 0.10)',
     accentBorder: 'rgba(124, 58, 237, 0.30)',
     yearSpan: '2008–2022',
-    keyPartners: ['Bucharest Mun. Museum', 'ICF "Ilie Murgulescu"', 'ICT Timișoara', 'Apel Laser'],
+    keyPartners: ['ICF "Ilie Murgulescu"', 'ICT Timișoara', 'INOE-2000', 'Apel Laser'],
   },
 ];

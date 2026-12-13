@@ -212,27 +212,6 @@ export const CONTRIBUTIONS_PART_2: ContributedPaper[] = [
     tags: ['AsS3-GeS4', 'Urbach Tail', 'Optical Absorption', 'Moldova Collaboration'],
   },
   {
-    id: 'contrib-105',
-    idx: 105,
-    domain: 'amorphous-modeling',
-    year: 2023,
-    title: 'First Sharp Diffraction Peak features of the intermediate phase glasses and amorphous thin films in the non-stoichiometric (GeS₄)ₓ(AsS₃)₁₋ₓ system',
-    authors: 'M. Ciobanu, A. C. Galca, F. Sava, M. Y. Zaki, A. Velea, D. Tsiulyanu',
-    teamContributorIds: ['florinel-sava', 'mohamed-yassine-zaki', 'alin-velea'],
-    journal: 'Thin Solid Films',
-    citation: 'Thin Solid Films 773, 139828 (2023)',
-    articleType: 'Research Article',
-    doi: '10.1016/j.tsf.2023.139828',
-    url: 'https://doi.org/10.1016/j.tsf.2023.139828',
-    image: './figures/paper_105.webp',
-    figureCaption: 'Systematic First Sharp Diffraction Peak (FSDP) evolution in as-deposited (GeS₄)ₓ(AsS₃)₁₋ₓ amorphous films across x = 0 to 1.0.',
-    summary:
-      'With Technical University of Moldova, we compared medium-range order (MRO) between bulk intermediate-phase (GeS₄)ₓ(AsS₃)₁₋ₓ glasses and flash-evaporated thin films via high-precision FSDP XRD analysis.',
-    keyOutcome:
-      'Demonstrated that vapor-deposited thin films develop a much stronger molecular MRO signature (enhanced FSDP intensity) than their parent bulk glasses.',
-    tags: ['FSDP', 'Intermediate Phase', 'Medium-Range Order', 'GeS4-AsS3'],
-  },
-  {
     id: 'contrib-058',
     idx: 58,
     domain: 'amorphous-modeling',
@@ -252,27 +231,6 @@ export const CONTRIBUTIONS_PART_2: ContributedPaper[] = [
     keyOutcome:
       'Established how cluster size, interfacial strain, and void distributions govern order–disorder transitions and diffraction peaks in nanoscale a-Si.',
     tags: ['Amorphous Silicon', 'CRN Modeling', 'Springer Chapter'],
-  },
-  {
-    id: 'contrib-053',
-    idx: 53,
-    domain: 'amorphous-modeling',
-    year: 2013,
-    title: 'Disorder in order: silicon versus graphene',
-    authors: 'M. Popescu, F. Sava, A. Lőrinczi, A. Velea',
-    teamContributorIds: ['florinel-sava', 'alin-velea'],
-    journal: 'Physica Status Solidi B',
-    citation: 'Phys. Status Solidi B 250(5), 1004–1007 (2013)',
-    articleType: 'Research Article',
-    doi: '10.1002/pssb.201248516',
-    url: 'https://doi.org/10.1002/pssb.201248516',
-    image: './figures/paper_053.webp',
-    figureCaption: 'Pristine hexagonal graphene sheet (a) vs. Stone–Wales bond-rotation topological defect generating paired 5–7 rings (b).',
-    summary:
-      'We compared topological crystal-to-amorphous transitions in 3D diamond silicon (via Wooten–Winer–Weaire defects) and 2D graphene (via Stone–Wales defects) using atomistic relaxation.',
-    keyOutcome:
-      'Quantified single-defect strain fields and mapped how accumulating topological defects drive continuous amorphization in both 3D and 2D covalent lattices.',
-    tags: ['Graphene vs Silicon', 'Stone-Wales Defects', 'Topological Disorder'],
   },
   {
     id: 'contrib-044',
@@ -295,26 +253,6 @@ export const CONTRIBUTIONS_PART_2: ContributedPaper[] = [
     tags: ['Liquid Water Anomaly', 'Boolchand Phase', 'Structure Factor'],
   },
   {
-    id: 'contrib-032',
-    idx: 32,
-    domain: 'amorphous-modeling',
-    year: 2011,
-    title: 'Nanocarbon embedded chalcogenides. Onion-like model',
-    authors: 'M. Popescu, F. Sava, A. Lőrinczi, A. Velea, I.-D. Simandan',
-    teamContributorIds: ['florinel-sava', 'alin-velea', 'iosif-daniel-simandan'],
-    journal: 'Journal of Optoelectronics and Advanced Materials',
-    citation: 'J. Optoelectron. Adv. Mater. 13(11–12), 1450–1453 (2011)',
-    articleType: 'Research Article',
-    url: 'https://scholar.google.com/scholar?q=%22Nanocarbon+embedded+chalcogenides.+Onion-like+model%22',
-    image: './figures/paper_032.webp',
-    figureCaption: 'Cross-sectional SEM micrograph of an amorphous As₂S₃ film highlighting nanoscale structural heterogeneities alongside fullerene-templated onion models.',
-    summary:
-      'We computed 0 K equilibrium geometries for spherical fullerene-templated onion-like As₂S₃ shells (As₆₀S₉₀, As₁₄₀S₂₁₀, As₃₂₀S₄₈₀) built from alternating 10-membered rings.',
-    keyOutcome:
-      'Demonstrated that carbon fullerene cores stabilize strain-free spherical chalcogenide cages with realistic crystalline As–S bond lengths and angles.',
-    tags: ['Onion-Like Chalcogenides', 'Fullerene Templates', 'As2S3 Modeling'],
-  },
-  {
     id: 'contrib-007',
     idx: 7,
     domain: 'amorphous-modeling',
@@ -335,49 +273,7 @@ export const CONTRIBUTIONS_PART_2: ContributedPaper[] = [
     tags: ['Boolchand Intermediate Phase', 'Electronegativity', 'Book Chapter'],
   },
 
-  // ================= DOMAIN 5: RARE-EARTH DOPED LUMINESCENT CHALCOGENIDES & Ga2S3 CERAMICS (7) =================
-  {
-    id: 'contrib-068',
-    idx: 68,
-    domain: 'rare-earth-luminescence',
-    year: 2016,
-    title: 'Amorphous thin films in the gallium–chalcogen system',
-    authors: 'M. Popescu, F. Sava, A. Lőrinczi, A. Velea, I.-D. Simandan, A. C. Galca, E. Matei, G. Socol, F. Gherendi, D. Savastru, S. Miclos',
-    teamContributorIds: ['florinel-sava', 'alin-velea', 'iosif-daniel-simandan'],
-    journal: 'Physica Status Solidi B',
-    citation: 'Phys. Status Solidi B 253(6), 1033–1037 (2016)',
-    articleType: 'Research Article',
-    doi: '10.1002/pssb.201552551',
-    url: 'https://doi.org/10.1002/pssb.201552551',
-    image: './figures/paper_068.webp',
-    figureCaption: 'k³-weighted EXAFS oscillations and fits comparing local Ga–chalcogen coordination across amorphous Ga₂S₃, Ga₂Se₃, Ga₂Te₃, and GaTe films.',
-    summary:
-      'With INFLPR and INOE-2000, we compared local atomic structure (EXAFS, XRD) and optical constants (ellipsometry) across amorphous Ga₂S₃, Ga₂Se₃, Ga₂Te₃, and GaTe thin films.',
-    keyOutcome:
-      'Resolved local Ga coordination and tuned optical bandgaps from 2.65 eV (Ga₂S₃) down to 1.09 eV (Ga₂Te₃) across the gallium–chalcogenide family.',
-    tags: ['Gallium Chalcogenides', 'EXAFS', 'Optical Bandgap'],
-  },
-  {
-    id: 'contrib-065',
-    idx: 65,
-    domain: 'rare-earth-luminescence',
-    year: 2015,
-    title: 'Thin films of amorphous Ga₂S₃ and rare-earth sulphides',
-    authors: 'M. Popescu, A. Lőrinczi, F. Sava, A. Velea, I.-D. Simandan, P. Badica, M. Burdusel, A. C. Galca, G. Socol, F. Jipa, M. Zamfirescu',
-    teamContributorIds: ['florinel-sava', 'alin-velea', 'iosif-daniel-simandan'],
-    journal: 'Materials Letters',
-    citation: 'Mater. Lett. 142, 179–181 (2015)',
-    articleType: 'Research Article',
-    doi: '10.1016/j.matlet.2014.12.028',
-    url: 'https://doi.org/10.1016/j.matlet.2014.12.028',
-    image: './figures/paper_065.webp',
-    figureCaption: 'XRD patterns highlighting the First Sharp Diffraction Peak (FSDP) across PLD amorphous Ga₂S₃ and Eu-, Er-, and Gd-doped Ga₂S₃ films.',
-    summary:
-      'We prepared dense Ga₂S₃ + rare-earth sulfide (EuS, Er₂S₃, Gd₂S₃) PLD targets via spark plasma sintering and deposited amorphous thin films on glass and silicon.',
-    keyOutcome:
-      'Validated SPS as an ideal target route and evidenced disordered layered medium-range order (FSDP) in rare-earth-doped amorphous Ga₂S₃ films.',
-    tags: ['Ga2S3', 'Rare-Earth Sulfides', 'SPS + PLD'],
-  },
+  // ================= DOMAIN 5: RARE-EARTH DOPED LUMINESCENT CHALCOGENIDES & Ga2S3 CERAMICS (3) =================
   {
     id: 'contrib-064',
     idx: 64,
@@ -420,46 +316,6 @@ export const CONTRIBUTIONS_PART_2: ContributedPaper[] = [
     tags: ['Eu3+ Luminescence', 'Realgar AsS', 'PLD'],
   },
   {
-    id: 'contrib-035',
-    idx: 35,
-    domain: 'rare-earth-luminescence',
-    year: 2011,
-    title: 'Eu³⁺ luminescence in As₂S₃ dot network',
-    authors: 'S. Georgescu, M. Popescu, F. Sava, A. Velea, G. Pavelescu',
-    teamContributorIds: ['florinel-sava', 'alin-velea'],
-    journal: 'Chalcogenide Letters',
-    citation: 'Chalcogenide Lett. 8(12), 737–738 (2011)',
-    articleType: 'Research Article',
-    url: 'https://scholar.google.com/scholar?q=%22Eu3%2B+luminescence+in+As2S3+dot+network%22',
-    image: './figures/paper_035.webp',
-    figureCaption: 'Photoluminescence spectrum of Eu₂O₃-doped As₂S₃ dot networks showing sharp Eu³⁺ ⁵D₀→⁷F₁ and ⁵D₀→⁷F₂ emission peaks.',
-    summary:
-      'With INFLPR and INOE-2000, we characterized Eu³⁺ photoluminescence emission from vacuum-evaporated As₂S₃ micro-dot networks.',
-    keyOutcome:
-      'Resolved distinct ⁵D₀→⁷F₁ and ⁵D₀→⁷F₂ radiative transitions proving successful incorporation of optically active Eu³⁺ ions.',
-    tags: ['Eu3+ Emission', 'As2S3 Dot Network', 'Photoluminescence'],
-  },
-  {
-    id: 'contrib-034',
-    idx: 34,
-    domain: 'rare-earth-luminescence',
-    year: 2011,
-    title: 'Luminescence of arsenic sulphide dots doped with Europium, prepared by thermal evaporation and pulsed laser deposition methods',
-    authors: 'M. Popescu, A. Velea, I.-D. Simandan, F. Sava, A. Lőrinczi, L. Ghervase, G. Pavelescu, I. N. Mihailescu, G. Socol, S. Georgescu',
-    teamContributorIds: ['alin-velea', 'iosif-daniel-simandan', 'florinel-sava'],
-    journal: 'Chalcogenide Letters',
-    citation: 'Chalcogenide Lett. 8(12), 719–724 (2011)',
-    articleType: 'Research Article',
-    url: 'https://scholar.google.com/scholar?q=%22Luminescence+of+arsenic+sulphide+dots+doped+with+Europium%22',
-    image: './figures/paper_034.webp',
-    figureCaption: 'SEM micrographs of periodic Eu-doped As₂S₃ micro-dot networks deposited through shadow masks via thermal evaporation and PLD.',
-    summary:
-      'We compared Eu-doped As₂S₃ periodic dot arrays produced by thermal evaporation vs. PLD and annealed at 180 °C to optimize luminescent intensity.',
-    keyOutcome:
-      'Obtained strong red luminescence in both evaporated and post-annealed PLD dot arrays driven by realgar crystallization.',
-    tags: ['Eu-Doped Dots', 'Thermal Evaporation', 'PLD'],
-  },
-  {
     id: 'contrib-022',
     idx: 22,
     domain: 'rare-earth-luminescence',
@@ -480,28 +336,7 @@ export const CONTRIBUTIONS_PART_2: ContributedPaper[] = [
     tags: ['Nd-Doped Glass', 'Ge-As-S', 'Near-IR Absorption'],
   },
 
-  // ================= DOMAIN 6: SENSORS, PHOTOELECTROCHEMISTRY, BIO-NANOMATERIALS & ARCHAEOMETRY (7) =================
-  {
-    id: 'contrib-101',
-    idx: 101,
-    domain: 'sensors-archaeometry',
-    year: 2022,
-    title: '‘Put variety in White’: Multi-analytical investigation of the white pigments inlaid on Early Chalcolithic pottery from Southern Romania',
-    authors: 'V. Opriș, A. Velea, M. Secu, A.-M. Rostas, A.-T. Buruiană, C.-A. Simion, D.-A. Mirea, E. Matei, C. Bartha, M. Dimache, C. Lazăr',
-    teamContributorIds: ['alin-velea', 'angel-theodor-buruiana'],
-    journal: 'Journal of Archaeological Science: Reports',
-    citation: 'J. Archaeol. Sci.: Rep. 42, 103402 (2022)',
-    articleType: 'Research Article',
-    doi: '10.1016/j.jasrep.2022.103402',
-    url: 'https://doi.org/10.1016/j.jasrep.2022.103402',
-    image: './figures/paper_101.webp',
-    figureCaption: 'Archaeological distribution map of Early Chalcolithic Boian-Vidra pottery excavation sites across Southern Romania.',
-    summary:
-      'In a flagship archaeometry collaboration with Bucharest Municipality Museum, IFIN-HH, and Univ. of Bucharest (with A. Velea as co-corresponding author), we analyzed 31 white inlaid pigments on 6,500-year-old Chalcolithic pottery.',
-    keyOutcome:
-      'Identified diverse prehistoric pigment recipes—including crushed calcite, calcined animal bone ash, and kaolinite clays—revealing regional craft traditions.',
-    tags: ['Archaeometry', 'Chalcolithic Pottery', 'Raman / XRD / SEM', 'Cultural Heritage'],
-  },
+  // ================= DOMAIN 6: SENSORS, PHOTOELECTROCHEMISTRY & BIO-NANOMATERIALS (6) =================
   {
     id: 'contrib-097',
     idx: 97,

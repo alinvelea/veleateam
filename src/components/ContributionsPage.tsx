@@ -263,7 +263,7 @@ export function ContributionsPage({
             </h1>
 
             <p className="hero-lead">
-              Beyond our first-authored research lines, <strong>VeleaTeam</strong> members
+              Beyond our first- and corresponding-authored research lines, <strong>VeleaTeam</strong> members
               bring specialized chalcogenide thin-film synthesis, structural XRD/XRR
               diagnostics, laser-matter expertise, and atomistic modeling to{' '}
               <strong>{CONTRIBUTIONS.length} collaborative publications</strong> with

@@ -325,7 +325,7 @@ export default function App() {
             <div className="hero-cta-row">
               <a href="#publications" className="btn-primary">
                 <BookOpen size={17} />
-                Explore {PAPERS.length} First-Author Papers
+                Explore {PAPERS.length} Team-Led Papers
               </a>
               <button
                 type="button"
@@ -372,7 +372,7 @@ export default function App() {
               <h2 className="section-title">Six Interconnected Research Directions</h2>
               <p className="section-desc">
                 Select any research theme below to jump directly to the team&apos;s
-                first-authored articles, experimental visuals, and key findings in that area.
+                first- and corresponding-authored articles, experimental visuals, and key findings in that area.
               </p>
             </div>
           </div>
@@ -567,12 +567,13 @@ export default function App() {
         <div className="container">
           <div className="section-header">
             <div>
-              <div className="section-eyebrow">Curated First-Author Archive</div>
+              <div className="section-eyebrow">Curated Team-Led Archive</div>
               <h2 className="section-title">Published Research by Topic</h2>
               <p className="section-desc">
-                Every article below is first-authored (or co-first-authored) by current members,
-                alumni, or team students—complete with what we did, main scientific findings,
-                an original figure from the paper, and a direct publication link.
+                Every article below is first-authored, co-first-authored, or
+                corresponding-authored by current members, alumni, or team students—complete
+                with what we did, main scientific findings, an original figure from the paper,
+                and a direct publication link.
               </p>
             </div>
           </div>

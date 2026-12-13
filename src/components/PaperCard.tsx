@@ -60,6 +60,9 @@ export function PaperCard({ paper, topic, onZoom }: PaperCardProps) {
           {paper.coFirstNote && (
             <span className="cofirst-badge">† Co-First Authors</span>
           )}
+          {paper.correspondingNote && (
+            <span className="cofirst-badge">★ {paper.correspondingNote}</span>
+          )}
         </div>
 
         <h4 className="paper-title">
