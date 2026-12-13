@@ -21,6 +21,7 @@ import { ContributionsPage } from './components/ContributionsPage';
 import { RESEARCH_TOPICS, type TopicId } from './data/topics';
 import { PAPERS, type ArticleType } from './data/papers';
 import { CONTRIBUTIONS } from './data/contributions';
+import { RESEARCH_PROJECTS } from './data/projects';
 import { TEAM_MEMBERS, GROUP_INSTITUTIONAL_LINKS } from './data/team';
 
 const TIMELINE_ERAS = [
@@ -177,6 +178,8 @@ export default function App() {
 
   const currentMembers = TEAM_MEMBERS.filter((m) => m.status === 'current');
   const formerMembers = TEAM_MEMBERS.filter((m) => m.status === 'former');
+  const ongoingProjects = RESEARCH_PROJECTS.filter((p) => p.status === 'ongoing');
+  const completedProjects = RESEARCH_PROJECTS.filter((p) => p.status === 'completed');
 
   return (
     <div>
@@ -225,6 +228,14 @@ export default function App() {
               onClick={() => navigateTo('home', 'topics')}
             >
               Topics
+            </button>
+            <button
+              type="button"
+              className="nav-link-btn"
+              onClick={() => navigateTo('home', 'projects')}
+            >
+              Projects
+              <span className="nav-badge-count">{ongoingProjects.length}</span>
             </button>
             <button
               type="button"
@@ -340,8 +351,8 @@ export default function App() {
                 <span className="metric-label">Core Research Pillars</span>
               </div>
               <div className="metric-item">
-                <span className="metric-value">2009–2026</span>
-                <span className="metric-label">Published Track Record</span>
+                <span className="metric-value">{ongoingProjects.length}</span>
+                <span className="metric-label">Active Funded Projects</span>
               </div>
               <div className="metric-item">
                 <span className="metric-value">{TEAM_MEMBERS.length}</span>
@@ -405,8 +416,154 @@ export default function App() {
         </div>
       </section>
 
+      {/* ==================== ONGOING & COMPLETED RESEARCH PROJECTS ==================== */}
+      <section id="projects" className="section section-alt">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <div className="section-eyebrow">Funded Research Grants</div>
+              <h2 className="section-title">Ongoing Projects</h2>
+              <p className="section-desc">
+                Active national and bilateral research projects directed by{' '}
+                <a
+                  href="https://infim.ro/en/@avelea/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'var(--brand)', fontWeight: 600 }}
+                >
+                  Dr. Alin Velea
+                </a>{' '}
+                at NIMP (Lab 60), advancing ML-guided chalcogenide discovery, phase-engineered
+                dimorphite optoelectronics, and automated 2D CVD hardware.
+              </p>
+            </div>
+            <a
+              href="https://infim.ro/lab-60/projects/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-paper-secondary"
+            >
+              All Lab 60 Projects on NIMP <ExternalLink size={14} />
+            </a>
+          </div>
+
+          <div className="projects-grid">
+            {ongoingProjects.map((proj) => (
+              <article
+                key={proj.id}
+                className="project-card"
+                style={{ '--proj-accent': proj.accent } as React.CSSProperties}
+              >
+                <div className="project-card-top">
+                  <span className="status-pill ongoing">
+                    <span className="status-dot" /> Ongoing
+                  </span>
+                  <span className="project-period">{proj.period}</span>
+                </div>
+
+                <div className="project-acronym">{proj.acronym}</div>
+                <h3 className="project-title">{proj.title}</h3>
+
+                <div className="project-meta">
+                  <span className="mono">{proj.contractCode}</span>
+                  <span>
+                    {proj.program} · <strong>{proj.funder}</strong>
+                  </span>
+                  <span>{proj.role}</span>
+                  {proj.partners && proj.partners.length > 0 && (
+                    <span>
+                      <strong>Partner:</strong> {proj.partners.join(', ')}
+                    </span>
+                  )}
+                </div>
+
+                <p className="project-summary">{proj.summary}</p>
+
+                <ul className="project-highlights">
+                  {proj.highlights.map((hl, i) => (
+                    <li key={i}>{hl}</li>
+                  ))}
+                </ul>
+
+                <div className="project-footer">
+                  <button
+                    type="button"
+                    className="btn-paper-secondary"
+                    onClick={() => jumpToTopic(proj.relatedTopic)}
+                  >
+                    Related Papers
+                  </button>
+                  <a
+                    href={proj.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link"
+                  >
+                    NIMP Project Page <ExternalLink size={13} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="projects-subhead">
+            <span>Previous Flagship Projects (2015–2023)</span>
+          </div>
+
+          <div className="projects-grid">
+            {completedProjects.map((proj) => (
+              <article
+                key={proj.id}
+                className="project-card completed"
+                style={{ '--proj-accent': proj.accent } as React.CSSProperties}
+              >
+                <div className="project-card-top">
+                  <span className="status-pill completed">Completed</span>
+                  <span className="project-period">{proj.period}</span>
+                </div>
+
+                <div className="project-acronym">{proj.acronym}</div>
+                <h3 className="project-title">{proj.title}</h3>
+
+                <div className="project-meta">
+                  <span className="mono">{proj.contractCode}</span>
+                  <span>
+                    {proj.program} · <strong>{proj.funder}</strong>
+                  </span>
+                  {proj.partners && proj.partners.length > 0 && (
+                    <span>
+                      <strong>Partner:</strong> {proj.partners.join(', ')}
+                    </span>
+                  )}
+                </div>
+
+                <p className="project-summary">{proj.summary}</p>
+
+                <div className="project-footer">
+                  <button
+                    type="button"
+                    className="btn-paper-secondary"
+                    onClick={() => jumpToTopic(proj.relatedTopic)}
+                  >
+                    Related Papers
+                  </button>
+                  <a
+                    href={proj.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link"
+                  >
+                    NIMP Archive <ExternalLink size={13} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ==================== PUBLICATIONS SHOWCASE ==================== */}
-      <section id="publications" className="section section-alt">
+      <section id="publications" className="section">
         <div className="container">
           <div className="section-header">
             <div>
@@ -624,7 +781,7 @@ export default function App() {
       </section>
 
       {/* ==================== PEOPLE & ALUMNI ==================== */}
-      <section id="people" className="section">
+      <section id="people" className="section section-alt">
         <div className="container">
           <div className="section-header">
             <div>
@@ -812,7 +969,7 @@ export default function App() {
       </section>
 
       {/* ==================== RESEARCH TRAJECTORY ==================== */}
-      <section id="trajectory" className="section section-alt">
+      <section id="trajectory" className="section">
         <div className="container">
           <div className="section-header">
             <div>
@@ -874,6 +1031,15 @@ export default function App() {
               <ul className="footer-links">
                 <li>
                   <a
+                    href="https://infim.ro/en/@avelea/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Dr. Alin Velea — NIMP Profile ↗
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={GROUP_INSTITUTIONAL_LINKS.lab60}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -916,6 +1082,17 @@ export default function App() {
               <ul className="footer-links">
                 <li>
                   <a href="mailto:alin.velea@infim.ro">alin.velea@infim.ro</a>
+                </li>
+                <li>
+                  <a
+                    href="#projects"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('home', 'projects');
+                    }}
+                  >
+                    Ongoing Projects ({ongoingProjects.length})
+                  </a>
                 </li>
                 <li>
                   <a

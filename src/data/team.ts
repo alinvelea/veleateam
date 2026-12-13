@@ -39,7 +39,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       scholar: 'https://scholar.google.com/scholar?q=author%3A%22Alin+Velea%22',
       researchgate: 'https://www.researchgate.net/profile/Velea-Alin',
       linkedin: 'https://www.linkedin.com/search/results/all/?keywords=Alin%20Velea%20NIMP',
-      nimp: 'https://infim.ro/lab-60/people/',
+      nimp: 'https://infim.ro/en/@avelea/',
     },
   },
   {
